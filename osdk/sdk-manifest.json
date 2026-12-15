@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kurashimori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKurashimori",
+  "ontologySha256": "95d548d2069ea34e1ea79384795c806690b0a5050208aa74c826290052756516",
+  "ontologyMetadataSha256": "8a53dfd29e284504514bd6a802d77bccdb60e87575a38eba060802b8820e01f2",
+  "sdkTreeSha256": "2be965833b779ac04f6d9158ba8fb6846623e93ee5554d7a85384af02199b028",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3e93e56cf80430e79055f13616820564bf9a8fc769b61bc6fa63090e6535e13e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a4f2fc0fe1664b20ef18ac13e933229f1d0dec5280b6abb0d771ccddf836ba2b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4e1e2d27f28cde8823edaae689c408ecef1afd4fdf8334d4f6e0178f1e7a67a2"
+    },
+    {
+      "path": "sdk/ontology/actions/assessCoolingOffWindow.ts",
+      "sha256": "005fe65366459ed1ef620428df426e64910736a6af49e96fdb1a0a24ebe53978"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRemedyDocument.ts",
+      "sha256": "b96b245818d06d53765dff65853215dbb0a2061d997d9c8728b313817bc099ef"
+    },
+    {
+      "path": "sdk/ontology/actions/draftRemedyDocument.ts",
+      "sha256": "d67205d105fc7568b722070b8c29f6cbb788ca7e1c20b139ff850ec39408b5af"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateToAuthority.ts",
+      "sha256": "8e34c8244df19347f43230d55315602195aa9573a40f78d274cca1492cdb5b3f"
+    },
+    {
+      "path": "sdk/ontology/actions/openComplaintSession.ts",
+      "sha256": "7465b69283e24debf8a2e2f111f18e079df84c3fe4dd2353756c880305ad6407"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "794b634a41019e5eb26b13ce25e58d4f8995dffe4bba345c1d60ac9ac846616b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7624acbf26fe85adecbe5808309537f0a3bbb3f8bd71555ea8f6d6174c8a9ddf"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplaintSession.ts",
+      "sha256": "a3719e4737a78877a0a7eb03fb7e7644c4e16b478500db1271cfb0044865e8fb"
+    },
+    {
+      "path": "sdk/ontology/objects/CoolingOffAssessment.ts",
+      "sha256": "89665cae00c6809048ecd0d770e82f8fdcf06e2300675edd82eaed95d268e9e6"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchRecord.ts",
+      "sha256": "f3cf47936ef7bd25be8b452667fbb5b365babfa0ef5f9f084abc6a3d3e0d40b2"
+    },
+    {
+      "path": "sdk/ontology/objects/EscalationReferral.ts",
+      "sha256": "555d923798bde147de5986c14a73324d104d1dfcfa01ea1a6cb9d1b118f9748d"
+    },
+    {
+      "path": "sdk/ontology/objects/MerchantEntity.ts",
+      "sha256": "66c6f8243fd60f153f8ff798d7630eec2071f908991709cf13ea49a3b15991b3"
+    },
+    {
+      "path": "sdk/ontology/objects/RemedyDraft.ts",
+      "sha256": "9090d5bc5224158c22b4f9e87568e7291c540abe3f159203e2d798423fc5c621"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
