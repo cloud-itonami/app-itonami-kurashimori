@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openComplaintSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    complaintCategory: {
+      displayName: 'ComplaintCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    consentGranted: {
+      displayName: 'ConsentGranted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +35,17 @@ export namespace openComplaintSession {
       nullable: false;
       type: 'timestamp';
     };
-    draftId: {
-      displayName: 'DraftId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,40 +59,34 @@ export namespace openComplaintSession {
       nullable: false;
       type: 'string';
     };
-    lastUpdatedAt: {
-      displayName: 'LastUpdatedAt';
+    memberDid: {
+      displayName: 'MemberDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    openedAt: {
+      displayName: 'OpenedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    memberId: {
-      displayName: 'MemberId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    referralId: {
-      displayName: 'ReferralId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionType: {
-      displayName: 'SessionType';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     status: {
       displayName: 'Status';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +104,34 @@ export namespace openComplaintSession {
   };
 
   /**
-   * Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.
+   * Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.
    */
   export interface Params {
-    readonly assessmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complaintCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly consentGranted?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly draftId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly memberDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly referralId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionType: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace openComplaintSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.
+     * Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openComplaintSession.Params,
@@ -148,32 +156,33 @@ export namespace openComplaintSession {
 }
 
 /**
- * Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.
+ * Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assessmentId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} complaintCategory
+ * @param {ActionParam.PrimitiveType<"boolean">} [consentGranted]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [draftId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdatedAt]
- * @param {ActionParam.PrimitiveType<"string">} memberId
- * @param {ActionParam.PrimitiveType<"string">} [referralId]
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} sessionType
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} memberDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openComplaintSession extends ActionDefinition<openComplaintSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openComplaintSession';
-    description: 'Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.';
-    displayName: '苦情セッション開始';
+    description: 'Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.';
+    displayName: '苦情セッション開始 (Open Complaint Session)';
     modifiedEntities: {
       ComplaintSession: {
         created: true;

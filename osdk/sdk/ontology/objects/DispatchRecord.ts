@@ -17,23 +17,37 @@ import type {
 
 export namespace DispatchRecord {
   export type PropertyKeys =
+    | 'acknowledged'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchId'
+    | 'dispatchedAt'
     | 'dispatchMethod'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'sentAt'
-    | 'trackingNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly draftDispatches: RemedyDraft.ObjectSet;
+    readonly remedyDraft: $SingleLinkAccessor<RemedyDraft>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Acknowledged'
+     */
+    readonly acknowledged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +57,9 @@ export namespace DispatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
+     *   display name: 'DispatchedAt'
      */
-    readonly dispatchId: $PropType['string'];
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +75,12 @@ export namespace DispatchRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +93,15 @@ export namespace DispatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SentAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sentAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TrackingNumber'
-     */
-    readonly trackingNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +135,17 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DispatchRecord';
-  primaryKeyApiName: 'dispatchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DispatchRecord.ObjectSet;
     props: DispatchRecord.Props;
     linksType: DispatchRecord.Links;
     strictProps: DispatchRecord.StrictProps;
-    requiredProps: 'dispatchId';
+    requiredProps: 'entityId';
     apiName: 'DispatchRecord';
-    description: 'A record of a dispatched document or notification sent from the member (or gated proxy) to the merchant or authority.';
-    displayName: '送付記録';
+    description: 'Record of a remedy document dispatched to the merchant or authority, tracking delivery and acknowledgment.';
+    displayName: '送付記録 (Dispatch Record)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +153,30 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      draftDispatches: $ObjectMetadata.Link<RemedyDraft, true>;
+      remedyDraft: $ObjectMetadata.Link<RemedyDraft, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dispatchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Acknowledged'
+       */
+      acknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +186,9 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
+       *   display name: 'DispatchedAt'
        */
-      dispatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +204,12 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +222,15 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SentAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TrackingNumber'
-       */
-      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.DispatchRecord';
     status: 'ACTIVE';
-    titleProperty: 'dispatchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const DispatchRecord = {
   type: 'object',
   apiName: 'DispatchRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dispatchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DispatchRecord',

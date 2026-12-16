@@ -17,10 +17,10 @@ export namespace assessCoolingOffWindow {
       nullable: true;
       type: 'timestamp';
     };
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     contractDate: {
@@ -35,6 +35,12 @@ export namespace assessCoolingOffWindow {
       nullable: false;
       type: 'string';
     };
+    coolingOffDays: {
+      displayName: 'CoolingOffDays';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -46,6 +52,12 @@ export namespace assessCoolingOffWindow {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,11 +71,17 @@ export namespace assessCoolingOffWindow {
       nullable: false;
       type: 'string';
     };
-    isWithinWindow: {
-      displayName: 'IsWithinWindow';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,47 +95,53 @@ export namespace assessCoolingOffWindow {
       nullable: false;
       type: 'string';
     };
-    windowDays: {
-      displayName: 'WindowDays';
+    withinWindow: {
+      displayName: 'WithinWindow';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
     };
   };
 
   /**
-   * Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.
+   * Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.
    */
   export interface Params {
     readonly assessmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly assessmentId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly contractDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly contractType: ActionParam.PrimitiveType<'string'>;
 
+    readonly coolingOffDays: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWithinWindow?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly windowDays: ActionParam.PrimitiveType<'integer'>;
+    readonly withinWindow?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.
+     * Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assessCoolingOffWindow.Params,
@@ -132,30 +156,33 @@ export namespace assessCoolingOffWindow {
 }
 
 /**
- * Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.
+ * Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentDate]
- * @param {ActionParam.PrimitiveType<"string">} assessmentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} contractDate
  * @param {ActionParam.PrimitiveType<"string">} contractType
+ * @param {ActionParam.PrimitiveType<"integer">} coolingOffDays
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWithinWindow]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} windowDays
+ * @param {ActionParam.PrimitiveType<"boolean">} [withinWindow]
  */
 export interface assessCoolingOffWindow extends ActionDefinition<assessCoolingOffWindow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assessCoolingOffWindow';
-    description: "Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.";
-    displayName: 'クーリングオフ期間評価';
+    description: 'Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.';
+    displayName: 'クーリングオフ評価 (Assess Cooling-Off Window)';
     modifiedEntities: {
       CoolingOffAssessment: {
         created: true;

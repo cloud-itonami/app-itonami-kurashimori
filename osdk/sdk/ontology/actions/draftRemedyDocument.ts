@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace draftRemedyDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvedAt: {
-      displayName: 'ApprovedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    contentSummary: {
-      displayName: 'ContentSummary';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,17 +23,11 @@ export namespace draftRemedyDocument {
       nullable: false;
       type: 'timestamp';
     };
-    dispatchId: {
-      displayName: 'DispatchId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    draftId: {
-      displayName: 'DraftId';
+    draftedAt: {
+      displayName: 'DraftedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     draftType: {
       displayName: 'DraftType';
@@ -53,6 +41,12 @@ export namespace draftRemedyDocument {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,11 +59,29 @@ export namespace draftRemedyDocument {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    memberApproved: {
+      displayName: 'MemberApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace draftRemedyDocument {
   };
 
   /**
-   * Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.
+   * Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.
    */
   export interface Params {
-    readonly approvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly contentSummary: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly draftId: ActionParam.PrimitiveType<'string'>;
+    readonly draftedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly draftType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+    readonly memberApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace draftRemedyDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.
+     * Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: draftRemedyDocument.Params,
@@ -132,30 +148,32 @@ export namespace draftRemedyDocument {
 }
 
 /**
- * Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.
+ * Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [approvedAt]
- * @param {ActionParam.PrimitiveType<"string">} contentSummary
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dispatchId]
- * @param {ActionParam.PrimitiveType<"string">} draftId
+ * @param {ActionParam.PrimitiveType<"timestamp">} draftedAt
  * @param {ActionParam.PrimitiveType<"string">} draftType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"boolean">} [memberApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface draftRemedyDocument extends ActionDefinition<draftRemedyDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'draftRemedyDocument';
-    description: 'Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.';
-    displayName: '救済書面草案作成';
+    description: 'Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.';
+    displayName: '救済書面案作成 (Draft Remedy Document)';
     modifiedEntities: {
       RemedyDraft: {
         created: true;

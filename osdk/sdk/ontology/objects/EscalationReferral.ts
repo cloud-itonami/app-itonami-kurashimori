@@ -17,23 +17,32 @@ import type {
 
 export namespace EscalationReferral {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'followUpRequired'
     | 'governanceStatus'
-    | 'isAcknowledged'
-    | 'reasonCode'
+    | 'ontologyVerificationState'
     | 'referralDate'
-    | 'referralId'
+    | 'referralReason'
     | 'referralTarget'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessionReferrals: ComplaintSession.ObjectSet;
+    readonly complaintSession: $SingleLinkAccessor<ComplaintSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,21 @@ export namespace EscalationReferral {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FollowUpRequired'
+     */
+    readonly followUpRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +82,9 @@ export namespace EscalationReferral {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReasonCode'
-     */
-    readonly reasonCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace EscalationReferral {
     /**
      *   property status: active
      *
-     *   display name: 'ReferralId'
+     *   display name: 'ReferralReason'
      */
-    readonly referralId: $PropType['string'];
+    readonly referralReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReferralTarget'
      */
     readonly referralTarget: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +142,17 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EscalationReferral';
-  primaryKeyApiName: 'referralId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EscalationReferral.ObjectSet;
     props: EscalationReferral.Props;
     linksType: EscalationReferral.Links;
     strictProps: EscalationReferral.StrictProps;
-    requiredProps: 'referralId';
+    requiredProps: 'entityId';
     apiName: 'EscalationReferral';
-    description: 'A referral record routing a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.';
-    displayName: 'エスカレーション紹介';
+    description: 'Referral of a complaint matter to an external authority (国民生活センター, 消費生活センター, or regulatory body) when self-help channels are exhausted.';
+    displayName: 'エスカレーション引継 (Escalation Referral)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessionReferrals: $ObjectMetadata.Link<ComplaintSession, true>;
+      complaintSession: $ObjectMetadata.Link<ComplaintSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'referralId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +193,21 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FollowUpRequired'
+       */
+      followUpRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +217,9 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
+       *   display name: 'OntologyVerificationState'
        */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReasonCode'
-       */
-      reasonCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReferralId'
+       *   display name: 'ReferralReason'
        */
-      referralId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      referralReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReferralTarget'
        */
       referralTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface EscalationReferral extends $ObjectTypeDefinition {
     };
     rid: 'ri.EscalationReferral';
     status: 'ACTIVE';
-    titleProperty: 'referralId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const EscalationReferral = {
   type: 'object',
   apiName: 'EscalationReferral',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'referralId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EscalationReferral',
