@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,124 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kurashimori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objCoolingOffAssessment = defineObject({
-  apiName: "CoolingOffAssessment",
-  displayName: "クーリングオフ評価",
-  pluralDisplayName: "クーリングオフ評価s",
-  description: "Statutory cooling-off window assessment for a member-initiated contract cancellation under the 特定商取引法 (Tokyo Commercial Transaction Act).",
-  primaryKeyPropertyApiName: "assessmentId",
-  titlePropertyApiName: "assessmentId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    assessmentId: str(),
-    contractType: str(),
-    windowDays: int(),
-    contractDate: ts(),
-    isWithinWindow: bool(),
-    assessmentDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
 export const objComplaintSession = defineObject({
   apiName: "ComplaintSession",
-  displayName: "苦情セッション",
-  pluralDisplayName: "苦情セッションs",
-  description: "A member-initiated complaint or refund-demand session tracked through its lifecycle from drafting to resolution.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  displayName: "苦情セッション (Complaint Session)",
+  pluralDisplayName: "苦情セッション (Complaint Session)s",
+  description: "A member-initiated consumer complaint matter tracked from opening through resolution, bound by consent and the Kurashimori self-help charter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
-    memberId: str(),
-    sessionType: str(),
+    entityId: str(),
+    memberDid: str(),
+    complaintCategory: str(),
+    openedAt: ts(),
     status: str(),
-    lastUpdatedAt: ts(),
-    assessmentId: str(),
-    draftId: str(),
-    referralId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    consentGranted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMerchantEntity = defineObject({
-  apiName: "MerchantEntity",
-  displayName: "事業者に登録",
-  pluralDisplayName: "事業者に登録s",
-  description: "A registered merchant or business operator against which a member may file a complaint or cooling-off cancellation.",
-  primaryKeyPropertyApiName: "merchantId",
-  titlePropertyApiName: "merchantId",
+export const objCoolingOffAssessment = defineObject({
+  apiName: "CoolingOffAssessment",
+  displayName: "クーリングオフ評価 (Cooling-Off Assessment)",
+  pluralDisplayName: "クーリングオフ評価 (Cooling-Off Assessment)s",
+  description: "Statutory cooling-off window determination under 特定商取引法, assessing whether a contract qualifies for cancellation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    merchantId: str(),
-    merchantName: str(),
-    contactPhone: str(),
-    isRegistered: bool(),
-    registrationDate: ts(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    contractType: str(),
+    coolingOffDays: int(),
+    contractDate: ts(),
+    assessmentDate: ts(),
+    withinWindow: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,46 +180,25 @@ export const objMerchantEntity = defineObject({
 
 export const objRemedyDraft = defineObject({
   apiName: "RemedyDraft",
-  displayName: "救済書面草案",
-  pluralDisplayName: "救済書面草案s",
-  description: "A drafted remedy document (cooling-off notice, refund demand, or complaint letter) prepared for member review and dispatch.",
-  primaryKeyPropertyApiName: "draftId",
-  titlePropertyApiName: "draftId",
+  displayName: "救済書面案 (Remedy Draft)",
+  pluralDisplayName: "救済書面案 (Remedy Draft)s",
+  description: "Drafted remedy document (cooling-off notice, refund demand, complaint letter) prepared for member review and dispatch.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    draftId: str(),
+    entityId: str(),
     draftType: str(),
-    contentSummary: str(),
-    isApproved: bool(),
-    approvedAt: ts(),
-    dispatchId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEscalationReferral = defineObject({
-  apiName: "EscalationReferral",
-  displayName: "エスカレーション紹介",
-  pluralDisplayName: "エスカレーション紹介s",
-  description: "A referral record routing a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.",
-  primaryKeyPropertyApiName: "referralId",
-  titlePropertyApiName: "referralId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    referralId: str(),
-    referralTarget: str(),
-    reasonCode: str(),
-    referralDate: ts(),
-    isAcknowledged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    draftedAt: ts(),
+    reviewStatus: str(),
+    memberApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,153 +206,253 @@ export const objEscalationReferral = defineObject({
 
 export const objDispatchRecord = defineObject({
   apiName: "DispatchRecord",
-  displayName: "送付記録",
-  pluralDisplayName: "送付記録s",
-  description: "A record of a dispatched document or notification sent from the member (or gated proxy) to the merchant or authority.",
-  primaryKeyPropertyApiName: "dispatchId",
-  titlePropertyApiName: "dispatchId",
+  displayName: "送付記録 (Dispatch Record)",
+  pluralDisplayName: "送付記録 (Dispatch Record)s",
+  description: "Record of a remedy document dispatched to the merchant or authority, tracking delivery and acknowledgment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    dispatchId: str(),
+    entityId: str(),
     dispatchMethod: str(),
-    sentAt: ts(),
-    isDelivered: bool(),
-    trackingNumber: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dispatchedAt: ts(),
+    acknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCoolingOffAssessmentForSession = defineLink({
-  apiName: "coolingOffAssessmentForSession",
+export const objEscalationReferral = defineObject({
+  apiName: "EscalationReferral",
+  displayName: "エスカレーション引継 (Escalation Referral)",
+  pluralDisplayName: "エスカレーション引継 (Escalation Referral)s",
+  description: "Referral of a complaint matter to an external authority (国民生活センター, 消費生活センター, or regulatory body) when self-help channels are exhausted.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    referralTarget: str(),
+    referralReason: str(),
+    referralDate: ts(),
+    followUpRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMerchantEntity = defineObject({
+  apiName: "MerchantEntity",
+  displayName: "事業者に登録 (Merchant Entity)",
+  pluralDisplayName: "事業者に登録 (Merchant Entity)s",
+  description: "Registered merchant or business entity against which complaints and cooling-off assessments are filed.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    merchantName: str(),
+    registrationNumber: str(),
+    businessType: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkComplaintSessionHasAssessment = defineLink({
+  apiName: "complaintSessionHasAssessment",
   one: {
-    object: objCoolingOffAssessment,
+    object: objComplaintSession,
     metadata: {
-      apiName: "linkedSessions",
-      displayName: "linkedSessions",
-      pluralDisplayName: "linkedSessions",
+      apiName: "assessments",
+      displayName: "assessments",
+      pluralDisplayName: "assessments",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objComplaintSession,
+    object: objCoolingOffAssessment,
     metadata: {
-      apiName: "assessment",
-      displayName: "assessment",
-      pluralDisplayName: "assessment",
+      apiName: "complaintSession",
+      displayName: "complaintSession",
+      pluralDisplayName: "complaintSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "assessmentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkComplaintSessionAgainstMerchant = defineLink({
-  apiName: "complaintSessionAgainstMerchant",
+export const linkComplaintSessionHasRemedyDraft = defineLink({
+  apiName: "complaintSessionHasRemedyDraft",
   one: {
     object: objComplaintSession,
     metadata: {
-      apiName: "merchantSessions",
-      displayName: "merchantSessions",
-      pluralDisplayName: "merchantSessions",
+      apiName: "remedyDrafts",
+      displayName: "remedyDrafts",
+      pluralDisplayName: "remedyDrafts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRemedyDraft,
+    metadata: {
+      apiName: "complaintSession",
+      displayName: "complaintSession",
+      pluralDisplayName: "complaintSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRemedyDraftDispatchedAs = defineLink({
+  apiName: "remedyDraftDispatchedAs",
+  one: {
+    object: objRemedyDraft,
+    metadata: {
+      apiName: "dispatchRecords",
+      displayName: "dispatchRecords",
+      pluralDisplayName: "dispatchRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDispatchRecord,
+    metadata: {
+      apiName: "remedyDraft",
+      displayName: "remedyDraft",
+      pluralDisplayName: "remedyDraft",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkComplaintSessionEscalatedTo = defineLink({
+  apiName: "complaintSessionEscalatedTo",
+  one: {
+    object: objComplaintSession,
+    metadata: {
+      apiName: "escalationReferrals",
+      displayName: "escalationReferrals",
+      pluralDisplayName: "escalationReferrals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEscalationReferral,
+    metadata: {
+      apiName: "complaintSession",
+      displayName: "complaintSession",
+      pluralDisplayName: "complaintSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkComplaintSessionFiledAgainst = defineLink({
+  apiName: "complaintSessionFiledAgainst",
+  one: {
+    object: objComplaintSession,
+    metadata: {
+      apiName: "merchantEntity",
+      displayName: "merchantEntity",
+      pluralDisplayName: "merchantEntity",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMerchantEntity,
     metadata: {
-      apiName: "merchant",
-      displayName: "merchant",
-      pluralDisplayName: "merchant",
+      apiName: "complaintSessions",
+      displayName: "complaintSessions",
+      pluralDisplayName: "complaintSessions",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRemedyDraftForSession = defineLink({
-  apiName: "remedyDraftForSession",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kurashimoriConsumerProtectionToRepositoryAnchor",
   one: {
-    object: objRemedyDraft,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "sessionDrafts",
-      displayName: "sessionDrafts",
-      pluralDisplayName: "sessionDrafts",
+      apiName: "kurashimoriConsumerProtectionGovernedRecords",
+      displayName: "kurashimoriConsumerProtectionGovernedRecords",
+      pluralDisplayName: "kurashimoriConsumerProtectionGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objComplaintSession,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "draftId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkEscalationReferralFromSession = defineLink({
-  apiName: "escalationReferralFromSession",
+export const linkToCanonicalParent = defineLink({
+  apiName: "kurashimoriConsumerProtectionToCanonicalParent",
   one: {
-    object: objEscalationReferral,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "sessionReferrals",
-      displayName: "sessionReferrals",
-      pluralDisplayName: "sessionReferrals",
+      apiName: "kurashimoriConsumerProtectionDomainItems",
+      displayName: "kurashimoriConsumerProtectionDomainItems",
+      pluralDisplayName: "kurashimoriConsumerProtectionDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objComplaintSession,
     metadata: {
-      apiName: "sessionRef4",
-      displayName: "sessionRef4",
-      pluralDisplayName: "sessionRef4",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "referralId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const linkDispatchRecordForDraft = defineLink({
-  apiName: "dispatchRecordForDraft",
-  one: {
-    object: objDispatchRecord,
-    metadata: {
-      apiName: "draftDispatches",
-      displayName: "draftDispatches",
-      pluralDisplayName: "draftDispatches",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRemedyDraft,
-    metadata: {
-      apiName: "draft",
-      displayName: "draft",
-      pluralDisplayName: "draft",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "dispatchId",
-});
-
-export const actionAssessCoolingOffWindow = defineCreateObjectAction({
-  objectType: objCoolingOffAssessment,
-  apiName: "assess-cooling-off-window",
-  displayName: "クーリングオフ期間評価",
-  description: "Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.",
+export const actionOpenComplaintSession = defineCreateObjectAction({
+  objectType: objComplaintSession,
+  apiName: "open-complaint-session",
+  displayName: "苦情セッション開始 (Open Complaint Session)",
+  description: "Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.",
   status: "active",
   parameterConfiguration: {
-    assessmentId: reqStr(),
-    contractType: reqStr(),
-    windowDays: reqInt(),
-    contractDate: reqTs(),
+    entityId: reqStr(),
+    memberDid: reqStr(),
+    complaintCategory: reqStr(),
+    openedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,17 +461,17 @@ export const actionAssessCoolingOffWindow = defineCreateObjectAction({
   },
 });
 
-export const actionOpenComplaintSession = defineCreateObjectAction({
-  objectType: objComplaintSession,
-  apiName: "open-complaint-session",
-  displayName: "苦情セッション開始",
-  description: "Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.",
+export const actionAssessCoolingOffWindow = defineCreateObjectAction({
+  objectType: objCoolingOffAssessment,
+  apiName: "assess-cooling-off-window",
+  displayName: "クーリングオフ評価 (Assess Cooling-Off Window)",
+  description: "Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.",
   status: "active",
   parameterConfiguration: {
-    sessionId: reqStr(),
-    memberId: reqStr(),
-    sessionType: reqStr(),
-    status: reqStr(),
+    entityId: reqStr(),
+    contractType: reqStr(),
+    coolingOffDays: reqInt(),
+    contractDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,33 +483,14 @@ export const actionOpenComplaintSession = defineCreateObjectAction({
 export const actionDraftRemedyDocument = defineCreateObjectAction({
   objectType: objRemedyDraft,
   apiName: "draft-remedy-document",
-  displayName: "救済書面草案作成",
-  description: "Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.",
+  displayName: "救済書面案作成 (Draft Remedy Document)",
+  description: "Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.",
   status: "active",
   parameterConfiguration: {
-    draftId: reqStr(),
+    entityId: reqStr(),
     draftType: reqStr(),
-    contentSummary: reqStr(),
-    isApproved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEscalateToAuthority = defineCreateObjectAction({
-  objectType: objEscalationReferral,
-  apiName: "escalate-to-authority",
-  displayName: "権威機関へエスカレーション",
-  description: "Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.",
-  status: "active",
-  parameterConfiguration: {
-    referralId: reqStr(),
-    referralTarget: reqStr(),
-    reasonCode: reqStr(),
-    referralDate: reqTs(),
+    draftedAt: reqTs(),
+    reviewStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,14 +502,33 @@ export const actionEscalateToAuthority = defineCreateObjectAction({
 export const actionDispatchRemedyDocument = defineCreateObjectAction({
   objectType: objDispatchRecord,
   apiName: "dispatch-remedy-document",
-  displayName: "救済書面送付",
-  description: "Record the dispatch of an approved remedy document to the merchant or receiving authority.",
+  displayName: "救済書面送付 (Dispatch Remedy Document)",
+  description: "Dispatches an approved remedy document to the merchant or authority, creating a dispatch record with delivery tracking.",
   status: "active",
   parameterConfiguration: {
-    dispatchId: reqStr(),
+    entityId: reqStr(),
     dispatchMethod: reqStr(),
-    sentAt: reqTs(),
-    isDelivered: reqBool(),
+    dispatchedAt: reqTs(),
+    acknowledged: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEscalateToAuthority = defineCreateObjectAction({
+  objectType: objEscalationReferral,
+  apiName: "escalate-to-authority",
+  displayName: "外部機関引継 (Escalate to Authority)",
+  description: "Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    referralTarget: reqStr(),
+    referralReason: reqStr(),
+    referralDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

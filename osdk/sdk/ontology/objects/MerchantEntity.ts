@@ -17,30 +17,38 @@ import type {
 
 export namespace MerchantEntity {
   export type PropertyKeys =
-    | 'contactPhone'
+    | 'businessType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'merchantId'
     | 'merchantName'
-    | 'registrationDate'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'registrationNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly merchant: $SingleLinkAccessor<ComplaintSession>;
+    readonly complaintSessions: $SingleLinkAccessor<ComplaintSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContactPhone'
+     *   display name: 'BusinessType'
      */
-    readonly contactPhone: $PropType['string'] | undefined;
+    readonly businessType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +64,12 @@ export namespace MerchantEntity {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +82,33 @@ export namespace MerchantEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
-     */
-    readonly isRegistered: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MerchantId'
-     */
-    readonly merchantId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'MerchantName'
      */
     readonly merchantName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RegisteredAt'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationNumber'
+     */
+    readonly registrationNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +142,17 @@ export interface MerchantEntity extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MerchantEntity';
-  primaryKeyApiName: 'merchantId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MerchantEntity.ObjectSet;
     props: MerchantEntity.Props;
     linksType: MerchantEntity.Links;
     strictProps: MerchantEntity.StrictProps;
-    requiredProps: 'merchantId';
+    requiredProps: 'entityId';
     apiName: 'MerchantEntity';
-    description: 'A registered merchant or business operator against which a member may file a complaint or cooling-off cancellation.';
-    displayName: '事業者に登録';
+    description: 'Registered merchant or business entity against which complaints and cooling-off assessments are filed.';
+    displayName: '事業者に登録 (Merchant Entity)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface MerchantEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      merchant: $ObjectMetadata.Link<ComplaintSession, false>;
+      complaintSessions: $ObjectMetadata.Link<ComplaintSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'merchantId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContactPhone'
+       *   display name: 'BusinessType'
        */
-      contactPhone: $PropertyDef<'string', 'nullable', 'single'>;
+      businessType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +199,12 @@ export interface MerchantEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +217,33 @@ export interface MerchantEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
-       */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MerchantId'
-       */
-      merchantId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MerchantName'
        */
       merchantName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RegisteredAt'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationNumber'
+       */
+      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface MerchantEntity extends $ObjectTypeDefinition {
     };
     rid: 'ri.MerchantEntity';
     status: 'ACTIVE';
-    titleProperty: 'merchantId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const MerchantEntity = {
   type: 'object',
   apiName: 'MerchantEntity',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'merchantId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MerchantEntity',

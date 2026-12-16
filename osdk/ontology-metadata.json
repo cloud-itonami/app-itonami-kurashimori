@@ -2,8 +2,8 @@
   "actionTypes": {
     "assess-cooling-off-window": {
       "apiName": "assess-cooling-off-window",
-      "description": "Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination.",
-      "displayName": "クーリングオフ期間評価",
+      "description": "Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination.",
+      "displayName": "クーリングオフ評価 (Assess Cooling-Off Window)",
       "operations": [
         {
           "objectTypeApiName": "CoolingOffAssessment",
@@ -20,13 +20,13 @@
           "required": false,
           "typeClasses": []
         },
-        "assessmentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "contractDate": {
@@ -47,6 +47,15 @@
           "required": true,
           "typeClasses": []
         },
+        "coolingOffDays": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CoolingOffDays",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -62,6 +71,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +145,21 @@
             }
           }
         },
-        "isWithinWindow": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsWithinWindow",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -154,13 +181,13 @@
           "required": true,
           "typeClasses": []
         },
-        "windowDays": {
+        "withinWindow": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "WindowDays",
-          "required": true,
+          "displayName": "WithinWindow",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -169,8 +196,8 @@
     },
     "dispatch-remedy-document": {
       "apiName": "dispatch-remedy-document",
-      "description": "Record the dispatch of an approved remedy document to the merchant or receiving authority.",
-      "displayName": "救済書面送付",
+      "description": "Dispatches an approved remedy document to the merchant or authority, creating a dispatch record with delivery tracking.",
+      "displayName": "救済書面送付 (Dispatch Remedy Document)",
       "operations": [
         {
           "objectTypeApiName": "DispatchRecord",
@@ -178,21 +205,30 @@
         }
       ],
       "parameters": {
+        "acknowledged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Acknowledged",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dispatchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DispatchId",
           "required": true,
           "typeClasses": []
         },
@@ -205,12 +241,30 @@
           "required": true,
           "typeClasses": []
         },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,30 +330,21 @@
             }
           }
         },
-        "isDelivered": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDelivered",
-          "required": true,
-          "typeClasses": []
-        },
-        "sentAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SentAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "trackingNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrackingNumber",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,8 +372,8 @@
     },
     "draft-remedy-document": {
       "apiName": "draft-remedy-document",
-      "description": "Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review.",
-      "displayName": "救済書面草案作成",
+      "description": "Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review.",
+      "displayName": "救済書面案作成 (Draft Remedy Document)",
       "operations": [
         {
           "objectTypeApiName": "RemedyDraft",
@@ -336,22 +381,13 @@
         }
       ],
       "parameters": {
-        "approvedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ApprovedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "contentSummary": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentSummary",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -360,24 +396,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dispatchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DispatchId",
-          "required": false,
-          "typeClasses": []
-        },
-        "draftId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DraftId",
           "required": true,
           "typeClasses": []
         },
@@ -390,12 +408,30 @@
           "required": true,
           "typeClasses": []
         },
+        "draftedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DraftedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +497,39 @@
             }
           }
         },
-        "isApproved": {
+        "memberApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "MemberApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
@@ -494,8 +557,8 @@
     },
     "escalate-to-authority": {
       "apiName": "escalate-to-authority",
-      "description": "Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.",
-      "displayName": "権威機関へエスカレーション",
+      "description": "Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.",
+      "displayName": "外部機関引継 (Escalate to Authority)",
       "operations": [
         {
           "objectTypeApiName": "EscalationReferral",
@@ -503,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -518,6 +590,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -547,6 +628,15 @@
               }
             }
           }
+        },
+        "followUpRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "FollowUpRequired",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -583,22 +673,13 @@
             }
           }
         },
-        "isAcknowledged": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAcknowledged",
-          "required": false,
-          "typeClasses": []
-        },
-        "reasonCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReasonCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "referralDate": {
@@ -610,12 +691,12 @@
           "required": true,
           "typeClasses": []
         },
-        "referralId": {
+        "referralReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReferralId",
+          "displayName": "ReferralReason",
           "required": true,
           "typeClasses": []
         },
@@ -626,6 +707,15 @@
           "description": "",
           "displayName": "ReferralTarget",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,8 +742,8 @@
     },
     "open-complaint-session": {
       "apiName": "open-complaint-session",
-      "description": "Initiate a new member complaint or refund-demand session, binding it to the member and merchant context.",
-      "displayName": "苦情セッション開始",
+      "description": "Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association.",
+      "displayName": "苦情セッション開始 (Open Complaint Session)",
       "operations": [
         {
           "objectTypeApiName": "ComplaintSession",
@@ -661,12 +751,30 @@
         }
       ],
       "parameters": {
-        "assessmentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complaintCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComplaintCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "consentGranted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConsentGranted",
           "required": false,
           "typeClasses": []
         },
@@ -679,21 +787,21 @@
           "required": true,
           "typeClasses": []
         },
-        "draftId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DraftId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -759,49 +867,40 @@
             }
           }
         },
-        "lastUpdatedAt": {
+        "memberDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdatedAt",
+          "displayName": "OpenedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "memberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MemberId",
-          "required": true,
-          "typeClasses": []
-        },
-        "referralId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReferralId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionType",
-          "required": true,
           "typeClasses": []
         },
         "status": {
@@ -810,7 +909,7 @@
           },
           "description": "",
           "displayName": "Status",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kurashimori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ComplaintSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,38 +1048,53 @@
       },
       "linkTypes": [
         {
-          "apiName": "assessment",
-          "cardinality": "ONE",
-          "displayName": "assessment",
-          "foreignKeyPropertyApiName": "assessmentId",
-          "linkTypeRid": "ri.CoolingOffAssessment.cooling-off-assessment-for-session.ComplaintSession",
+          "apiName": "assessments",
+          "cardinality": "MANY",
+          "displayName": "assessments",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-has-assessment.CoolingOffAssessment",
           "objectTypeApiName": "CoolingOffAssessment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "merchantSessions",
+          "apiName": "remedyDrafts",
           "cardinality": "MANY",
-          "displayName": "merchantSessions",
-          "linkTypeRid": "ri.ComplaintSession.complaint-session-against-merchant.MerchantEntity",
-          "objectTypeApiName": "MerchantEntity",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "session",
-          "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "draftId",
-          "linkTypeRid": "ri.RemedyDraft.remedy-draft-for-session.ComplaintSession",
+          "displayName": "remedyDrafts",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-has-remedy-draft.RemedyDraft",
           "objectTypeApiName": "RemedyDraft",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sessionRef4",
-          "cardinality": "ONE",
-          "displayName": "sessionRef4",
-          "foreignKeyPropertyApiName": "referralId",
-          "linkTypeRid": "ri.EscalationReferral.escalation-referral-from-session.ComplaintSession",
+          "apiName": "escalationReferrals",
+          "cardinality": "MANY",
+          "displayName": "escalationReferrals",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-escalated-to.EscalationReferral",
           "objectTypeApiName": "EscalationReferral",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "merchantEntity",
+          "cardinality": "MANY",
+          "displayName": "merchantEntity",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-filed-against.MerchantEntity",
+          "objectTypeApiName": "MerchantEntity",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kurashimori-consumer-protection-to-repository-anchor.ComplaintSession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kurashimori-consumer-protection-to-canonical-parent.ComplaintSession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -996,22 +1102,46 @@
         "aliases": [],
         "apiName": "ComplaintSession",
         "datasources": [],
-        "description": "A member-initiated complaint or refund-demand session tracked through its lifecycle from drafting to resolution.",
-        "displayName": "苦情セッション",
+        "description": "A member-initiated consumer complaint matter tracked from opening through resolution, bound by consent and the Kurashimori self-help charter.",
+        "displayName": "苦情セッション (Complaint Session)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "assessmentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssessmentId",
-            "rid": "ri.ComplaintSession.assessmentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ComplaintSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complaintCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComplaintCategory",
+            "rid": "ri.ComplaintSession.complaintCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentGranted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConsentGranted",
+            "rid": "ri.ComplaintSession.consentGranted",
             "status": {
               "type": "active"
             },
@@ -1030,24 +1160,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "draftId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DraftId",
-            "rid": "ri.ComplaintSession.draftId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ComplaintSession.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ComplaintSession.entityId",
             "status": {
               "type": "active"
             },
@@ -1078,60 +1208,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdatedAt": {
+          "memberDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MemberDid",
+            "rid": "ri.ComplaintSession.memberDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ComplaintSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdatedAt",
-            "rid": "ri.ComplaintSession.lastUpdatedAt",
+            "displayName": "OpenedAt",
+            "rid": "ri.ComplaintSession.openedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.ComplaintSession.memberId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "referralId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReferralId",
-            "rid": "ri.ComplaintSession.referralId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.ComplaintSession.sessionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionType",
-            "rid": "ri.ComplaintSession.sessionType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ComplaintSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1177,14 +1295,14 @@
         },
         "rid": "ri.ComplaintSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CoolingOffAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1193,10 +1311,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedSessions",
-          "cardinality": "MANY",
-          "displayName": "linkedSessions",
-          "linkTypeRid": "ri.CoolingOffAssessment.cooling-off-assessment-for-session.ComplaintSession",
+          "apiName": "complaintSession",
+          "cardinality": "ONE",
+          "displayName": "complaintSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-has-assessment.CoolingOffAssessment",
           "objectTypeApiName": "ComplaintSession",
           "status": "ACTIVE"
         }
@@ -1205,15 +1324,15 @@
         "aliases": [],
         "apiName": "CoolingOffAssessment",
         "datasources": [],
-        "description": "Statutory cooling-off window assessment for a member-initiated contract cancellation under the 特定商取引法 (Tokyo Commercial Transaction Act).",
-        "displayName": "クーリングオフ評価",
+        "description": "Statutory cooling-off window determination under 特定商取引法, assessing whether a contract qualifies for cancellation.",
+        "displayName": "クーリングオフ評価 (Cooling-Off Assessment)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "assessmentId",
+        "primaryKey": "entityId",
         "properties": {
           "assessmentDate": {
             "dataType": {
@@ -1227,12 +1346,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assessmentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssessmentId",
-            "rid": "ri.CoolingOffAssessment.assessmentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoolingOffAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1263,6 +1382,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "coolingOffDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CoolingOffDays",
+            "rid": "ri.CoolingOffAssessment.coolingOffDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1281,6 +1412,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CoolingOffAssessment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CoolingOffAssessment.entityId",
             "status": {
               "type": "active"
             },
@@ -1311,12 +1454,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWithinWindow": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsWithinWindow",
-            "rid": "ri.CoolingOffAssessment.isWithinWindow",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoolingOffAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoolingOffAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1347,12 +1502,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "windowDays": {
+          "withinWindow": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "WindowDays",
-            "rid": "ri.CoolingOffAssessment.windowDays",
+            "displayName": "WithinWindow",
+            "rid": "ri.CoolingOffAssessment.withinWindow",
             "status": {
               "type": "active"
             },
@@ -1362,14 +1517,14 @@
         },
         "rid": "ri.CoolingOffAssessment",
         "status": "ACTIVE",
-        "titleProperty": "assessmentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DispatchRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1378,10 +1533,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "draftDispatches",
-          "cardinality": "MANY",
-          "displayName": "draftDispatches",
-          "linkTypeRid": "ri.DispatchRecord.dispatch-record-for-draft.RemedyDraft",
+          "apiName": "remedyDraft",
+          "cardinality": "ONE",
+          "displayName": "remedyDraft",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RemedyDraft.remedy-draft-dispatched-as.DispatchRecord",
           "objectTypeApiName": "RemedyDraft",
           "status": "ACTIVE"
         }
@@ -1390,34 +1546,46 @@
         "aliases": [],
         "apiName": "DispatchRecord",
         "datasources": [],
-        "description": "A record of a dispatched document or notification sent from the member (or gated proxy) to the merchant or authority.",
-        "displayName": "送付記録",
+        "description": "Record of a remedy document dispatched to the merchant or authority, tracking delivery and acknowledgment.",
+        "displayName": "送付記録 (Dispatch Record)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dispatchId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "acknowledged": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.DispatchRecord.createdAt",
+            "displayName": "Acknowledged",
+            "rid": "ri.DispatchRecord.acknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DispatchId",
-            "rid": "ri.DispatchRecord.dispatchId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispatchRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DispatchRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1604,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.DispatchRecord.dispatchedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DispatchRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DispatchRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1472,36 +1664,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDelivered",
-            "rid": "ri.DispatchRecord.isDelivered",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sentAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SentAt",
-            "rid": "ri.DispatchRecord.sentAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "trackingNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrackingNumber",
-            "rid": "ri.DispatchRecord.trackingNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispatchRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispatchRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1535,14 +1715,14 @@
         },
         "rid": "ri.DispatchRecord",
         "status": "ACTIVE",
-        "titleProperty": "dispatchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EscalationReferral": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1551,10 +1731,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessionReferrals",
-          "cardinality": "MANY",
-          "displayName": "sessionReferrals",
-          "linkTypeRid": "ri.EscalationReferral.escalation-referral-from-session.ComplaintSession",
+          "apiName": "complaintSession",
+          "cardinality": "ONE",
+          "displayName": "complaintSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-escalated-to.EscalationReferral",
           "objectTypeApiName": "ComplaintSession",
           "status": "ACTIVE"
         }
@@ -1563,16 +1744,28 @@
         "aliases": [],
         "apiName": "EscalationReferral",
         "datasources": [],
-        "description": "A referral record routing a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.",
-        "displayName": "エスカレーション紹介",
+        "description": "Referral of a complaint matter to an external authority (国民生活センター, 消費生活センター, or regulatory body) when self-help channels are exhausted.",
+        "displayName": "エスカレーション引継 (Escalation Referral)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "referralId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EscalationReferral.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1597,12 +1790,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EscalationReferral.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.EscalationReferral.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "followUpRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "FollowUpRequired",
+            "rid": "ri.EscalationReferral.followUpRequired",
             "status": {
               "type": "active"
             },
@@ -1621,24 +1838,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcknowledged": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAcknowledged",
-            "rid": "ri.EscalationReferral.isAcknowledged",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reasonCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReasonCode",
-            "rid": "ri.EscalationReferral.reasonCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EscalationReferral.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1657,12 +1862,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralId": {
+          "referralReason": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReferralId",
-            "rid": "ri.EscalationReferral.referralId",
+            "displayName": "ReferralReason",
+            "rid": "ri.EscalationReferral.referralReason",
             "status": {
               "type": "active"
             },
@@ -1675,6 +1880,18 @@
             },
             "displayName": "ReferralTarget",
             "rid": "ri.EscalationReferral.referralTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EscalationReferral.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1708,14 +1925,14 @@
         },
         "rid": "ri.EscalationReferral",
         "status": "ACTIVE",
-        "titleProperty": "referralId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MerchantEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1724,11 +1941,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "merchant",
+          "apiName": "complaintSessions",
           "cardinality": "ONE",
-          "displayName": "merchant",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.ComplaintSession.complaint-session-against-merchant.MerchantEntity",
+          "displayName": "complaintSessions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-filed-against.MerchantEntity",
           "objectTypeApiName": "ComplaintSession",
           "status": "ACTIVE"
         }
@@ -1737,22 +1954,34 @@
         "aliases": [],
         "apiName": "MerchantEntity",
         "datasources": [],
-        "description": "A registered merchant or business operator against which a member may file a complaint or cooling-off cancellation.",
-        "displayName": "事業者に登録",
+        "description": "Registered merchant or business entity against which complaints and cooling-off assessments are filed.",
+        "displayName": "事業者に登録 (Merchant Entity)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "merchantId",
+        "primaryKey": "entityId",
         "properties": {
-          "contactPhone": {
+          "businessType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContactPhone",
-            "rid": "ri.MerchantEntity.contactPhone",
+            "displayName": "BusinessType",
+            "rid": "ri.MerchantEntity.businessType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MerchantEntity.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1783,6 +2012,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MerchantEntity.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1807,30 +2048,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRegistered": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsRegistered",
-            "rid": "ri.MerchantEntity.isRegistered",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "merchantId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MerchantId",
-            "rid": "ri.MerchantEntity.merchantId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "merchantName": {
             "dataType": {
               "type": "string"
@@ -1843,24 +2060,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.MerchantEntity.registrationDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MerchantEntity.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.MerchantEntity.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.MerchantEntity.sessionId",
+            "displayName": "RegistrationNumber",
+            "rid": "ri.MerchantEntity.registrationNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MerchantEntity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1894,14 +2135,14 @@
         },
         "rid": "ri.MerchantEntity",
         "status": "ACTIVE",
-        "titleProperty": "merchantId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RemedyDraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1910,19 +2151,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessionDrafts",
-          "cardinality": "MANY",
-          "displayName": "sessionDrafts",
-          "linkTypeRid": "ri.RemedyDraft.remedy-draft-for-session.ComplaintSession",
+          "apiName": "complaintSession",
+          "cardinality": "ONE",
+          "displayName": "complaintSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ComplaintSession.complaint-session-has-remedy-draft.RemedyDraft",
           "objectTypeApiName": "ComplaintSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "draft",
-          "cardinality": "ONE",
-          "displayName": "draft",
-          "foreignKeyPropertyApiName": "dispatchId",
-          "linkTypeRid": "ri.DispatchRecord.dispatch-record-for-draft.RemedyDraft",
+          "apiName": "dispatchRecords",
+          "cardinality": "MANY",
+          "displayName": "dispatchRecords",
+          "linkTypeRid": "ri.RemedyDraft.remedy-draft-dispatched-as.DispatchRecord",
           "objectTypeApiName": "DispatchRecord",
           "status": "ACTIVE"
         }
@@ -1931,34 +2172,22 @@
         "aliases": [],
         "apiName": "RemedyDraft",
         "datasources": [],
-        "description": "A drafted remedy document (cooling-off notice, refund demand, or complaint letter) prepared for member review and dispatch.",
-        "displayName": "救済書面草案",
+        "description": "Drafted remedy document (cooling-off notice, refund demand, complaint letter) prepared for member review and dispatch.",
+        "displayName": "救済書面案 (Remedy Draft)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "draftId",
+        "primaryKey": "entityId",
         "properties": {
-          "approvedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ApprovedAt",
-            "rid": "ri.RemedyDraft.approvedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "contentSummary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentSummary",
-            "rid": "ri.RemedyDraft.contentSummary",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RemedyDraft.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1977,30 +2206,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DispatchId",
-            "rid": "ri.RemedyDraft.dispatchId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "draftId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DraftId",
-            "rid": "ri.RemedyDraft.draftId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "draftType": {
             "dataType": {
               "type": "string"
@@ -2013,12 +2218,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "draftedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DraftedAt",
+            "rid": "ri.RemedyDraft.draftedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RemedyDraft.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.RemedyDraft.entityId",
             "status": {
               "type": "active"
             },
@@ -2049,12 +2278,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "memberApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.RemedyDraft.isApproved",
+            "displayName": "MemberApproved",
+            "rid": "ri.RemedyDraft.memberApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RemedyDraft.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RemedyDraft.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.RemedyDraft.reviewStatus",
             "status": {
               "type": "active"
             },
@@ -2088,57 +2353,179 @@
         },
         "rid": "ri.RemedyDraft",
         "status": "ACTIVE",
-        "titleProperty": "draftId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kurashimoriConsumerProtectionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kurashimoriConsumerProtectionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kurashimori-consumer-protection-to-repository-anchor.ComplaintSession",
+          "objectTypeApiName": "ComplaintSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kurashimoriConsumerProtectionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kurashimoriConsumerProtectionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kurashimori-consumer-protection-to-canonical-parent.ComplaintSession",
+          "objectTypeApiName": "ComplaintSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKurashimori",
-    "description": "Governed ontology for the Kurashimori citizen consumer-protection concierge, covering cooling-off windows, complaint sessions, merchant remedies, escalation referrals, and dispatch tracking across the",
-    "displayName": "暮し守 Consumer-Protection Concierge Ontology",
+    "description": "Governed ontology for the Kurashimori citizen consumer-protection concierge, covering complaint sessions, cooling-off assessments, remedy drafts, dispatch records, escalation referrals, and merchant e",
+    "displayName": "Kurashimori Consumer-Protection Concierge",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kurashimori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,9 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CoolingOffAssessment } from './CoolingOffAssessment.js';
-import type { MerchantEntity } from './MerchantEntity.js';
 import type { RemedyDraft } from './RemedyDraft.js';
 import type { EscalationReferral } from './EscalationReferral.js';
+import type { MerchantEntity } from './MerchantEntity.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,35 +22,50 @@ import type {
 
 export namespace ComplaintSession {
   export type PropertyKeys =
-    | 'assessmentId'
+    | 'canonicalTargetId'
+    | 'complaintCategory'
+    | 'consentGranted'
     | 'createdAt'
-    | 'draftId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdatedAt'
-    | 'memberId'
-    | 'referralId'
-    | 'sessionId'
-    | 'sessionType'
+    | 'memberDid'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<CoolingOffAssessment>;
-    readonly merchantSessions: MerchantEntity.ObjectSet;
-    readonly session: $SingleLinkAccessor<RemedyDraft>;
-    readonly sessionRef4: $SingleLinkAccessor<EscalationReferral>;
+    readonly assessments: CoolingOffAssessment.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly escalationReferrals: EscalationReferral.ObjectSet;
+    readonly merchantEntity: MerchantEntity.ObjectSet;
+    readonly remedyDrafts: RemedyDraft.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplaintCategory'
+     */
+    readonly complaintCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentGranted'
+     */
+    readonly consentGranted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +75,15 @@ export namespace ComplaintSession {
     /**
      *   property status: active
      *
-     *   display name: 'DraftId'
-     */
-    readonly draftId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,33 +99,27 @@ export namespace ComplaintSession {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdatedAt'
+     *   display name: 'MemberDid'
      */
-    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    readonly memberDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralId'
+     *   display name: 'OpenedAt'
      */
-    readonly referralId: $PropType['string'] | undefined;
+    readonly openedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionType'
-     */
-    readonly sessionType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,17 +159,17 @@ export interface ComplaintSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ComplaintSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ComplaintSession.ObjectSet;
     props: ComplaintSession.Props;
     linksType: ComplaintSession.Links;
     strictProps: ComplaintSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'ComplaintSession';
-    description: 'A member-initiated complaint or refund-demand session tracked through its lifecycle from drafting to resolution.';
-    displayName: '苦情セッション';
+    description: 'A member-initiated consumer complaint matter tracked from opening through resolution, bound by consent and the Kurashimori self-help charter.';
+    displayName: '苦情セッション (Complaint Session)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,27 +177,41 @@ export interface ComplaintSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<CoolingOffAssessment, false>;
-      merchantSessions: $ObjectMetadata.Link<MerchantEntity, true>;
-      session: $ObjectMetadata.Link<RemedyDraft, false>;
-      sessionRef4: $ObjectMetadata.Link<EscalationReferral, false>;
+      assessments: $ObjectMetadata.Link<CoolingOffAssessment, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      escalationReferrals: $ObjectMetadata.Link<EscalationReferral, true>;
+      merchantEntity: $ObjectMetadata.Link<MerchantEntity, true>;
+      remedyDrafts: $ObjectMetadata.Link<RemedyDraft, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplaintCategory'
+       */
+      complaintCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentGranted'
+       */
+      consentGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +221,15 @@ export interface ComplaintSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DraftId'
-       */
-      draftId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +245,27 @@ export interface ComplaintSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdatedAt'
+       *   display name: 'MemberDid'
        */
-      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      memberDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralId'
+       *   display name: 'OpenedAt'
        */
-      referralId: $PropertyDef<'string', 'nullable', 'single'>;
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionType'
-       */
-      sessionType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,7 +287,7 @@ export interface ComplaintSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.ComplaintSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -278,7 +297,7 @@ export const ComplaintSession = {
   type: 'object',
   apiName: 'ComplaintSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ComplaintSession',

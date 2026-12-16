@@ -15,7 +15,9 @@ export {
   CoolingOffAssessment,
   DispatchRecord,
   EscalationReferral,
+  RepositoryAnchor,
   MerchantEntity,
+  SekaiShushuDomain,
   RemedyDraft,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

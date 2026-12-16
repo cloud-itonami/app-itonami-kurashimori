@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace escalateToAuthority {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,23 @@ export namespace escalateToAuthority {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    followUpRequired: {
+      displayName: 'FollowUpRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -35,16 +53,10 @@ export namespace escalateToAuthority {
       nullable: false;
       type: 'string';
     };
-    isAcknowledged: {
-      displayName: 'IsAcknowledged';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    reasonCode: {
-      displayName: 'ReasonCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     referralDate: {
@@ -53,8 +65,8 @@ export namespace escalateToAuthority {
       nullable: false;
       type: 'timestamp';
     };
-    referralId: {
-      displayName: 'ReferralId';
+    referralReason: {
+      displayName: 'ReferralReason';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -63,6 +75,12 @@ export namespace escalateToAuthority {
       displayName: 'ReferralTarget';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace escalateToAuthority {
   };
 
   /**
-   * Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.
+   * Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly followUpRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly reasonCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly referralDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly referralId: ActionParam.PrimitiveType<'string'>;
+    readonly referralReason: ActionParam.PrimitiveType<'string'>;
 
     readonly referralTarget: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace escalateToAuthority {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.
+     * Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: escalateToAuthority.Params,
@@ -124,29 +148,32 @@ export namespace escalateToAuthority {
 }
 
 /**
- * Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.
+ * Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"boolean">} [followUpRequired]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
- * @param {ActionParam.PrimitiveType<"string">} reasonCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} referralDate
- * @param {ActionParam.PrimitiveType<"string">} referralId
+ * @param {ActionParam.PrimitiveType<"string">} referralReason
  * @param {ActionParam.PrimitiveType<"string">} referralTarget
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface escalateToAuthority extends ActionDefinition<escalateToAuthority.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'escalateToAuthority';
-    description: 'Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization.';
-    displayName: '権威機関へエスカレーション';
+    description: 'Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted.';
+    displayName: '外部機関引継 (Escalate to Authority)';
     modifiedEntities: {
       EscalationReferral: {
         created: true;

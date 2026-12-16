@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kurashimori
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kurashimoriconsumerprotection.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kurashimori")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3450)
+    (:md/sha256 "6a0310d9b1130ef66ad75978b34e2d2edfd7575fcd2478aaade3544aebd445a2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 14460)
+    (:md/sha256 "363f771b60d743e623a6d5f606c1de8d4aad5fde3343bde334539687e5fe4624"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6227)
+    (:md/sha256 "54f1a55160e6bf29d8399f38d2590d7071a9ab79ee242e66d966dd9e2770118b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 10733)
+    (:md/sha256 "445f4d4eef6a2a4896fedbe4babb76d546e9546f3d8271524abfe2eec284b905"))
+
+)

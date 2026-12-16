@@ -18,20 +18,23 @@ import type {
 export namespace CoolingOffAssessment {
   export type PropertyKeys =
     | 'assessmentDate'
-    | 'assessmentId'
+    | 'canonicalTargetId'
     | 'contractDate'
     | 'contractType'
+    | 'coolingOffDays'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinWindow'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'windowDays';
+    | 'withinWindow';
 
   export interface Links {
-    readonly linkedSessions: ComplaintSession.ObjectSet;
+    readonly complaintSession: $SingleLinkAccessor<ComplaintSession>;
   }
 
   export interface Props {
@@ -44,9 +47,9 @@ export namespace CoolingOffAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +65,12 @@ export namespace CoolingOffAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'CoolingOffDays'
+     */
+    readonly coolingOffDays: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -71,6 +80,12 @@ export namespace CoolingOffAssessment {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,9 +101,15 @@ export namespace CoolingOffAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinWindow'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinWindow: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +125,9 @@ export namespace CoolingOffAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'WindowDays'
+     *   display name: 'WithinWindow'
      */
-    readonly windowDays: $PropType['integer'] | undefined;
+    readonly withinWindow: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,17 +149,17 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CoolingOffAssessment';
-  primaryKeyApiName: 'assessmentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CoolingOffAssessment.ObjectSet;
     props: CoolingOffAssessment.Props;
     linksType: CoolingOffAssessment.Links;
     strictProps: CoolingOffAssessment.StrictProps;
-    requiredProps: 'assessmentId';
+    requiredProps: 'entityId';
     apiName: 'CoolingOffAssessment';
-    description: 'Statutory cooling-off window assessment for a member-initiated contract cancellation under the 特定商取引法 (Tokyo Commercial Transaction Act).';
-    displayName: 'クーリングオフ評価';
+    description: 'Statutory cooling-off window determination under 特定商取引法, assessing whether a contract qualifies for cancellation.';
+    displayName: 'クーリングオフ評価 (Cooling-Off Assessment)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,16 +167,16 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedSessions: $ObjectMetadata.Link<ComplaintSession, true>;
+      complaintSession: $ObjectMetadata.Link<ComplaintSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -167,9 +188,9 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +206,12 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CoolingOffDays'
+       */
+      coolingOffDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -194,6 +221,12 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,15 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinWindow'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinWindow: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,13 +266,13 @@ export interface CoolingOffAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WindowDays'
+       *   display name: 'WithinWindow'
        */
-      windowDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      withinWindow: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CoolingOffAssessment';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const CoolingOffAssessment = {
   type: 'object',
   apiName: 'CoolingOffAssessment',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CoolingOffAssessment',

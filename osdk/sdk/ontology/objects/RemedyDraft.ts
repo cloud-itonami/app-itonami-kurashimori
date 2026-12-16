@@ -18,37 +18,33 @@ import type {
 
 export namespace RemedyDraft {
   export type PropertyKeys =
-    | 'approvedAt'
-    | 'contentSummary'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchId'
-    | 'draftId'
+    | 'draftedAt'
     | 'draftType'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'memberApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly draft: $SingleLinkAccessor<DispatchRecord>;
-    readonly sessionDrafts: ComplaintSession.ObjectSet;
+    readonly complaintSession: $SingleLinkAccessor<ComplaintSession>;
+    readonly dispatchRecords: DispatchRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContentSummary'
-     */
-    readonly contentSummary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +54,9 @@ export namespace RemedyDraft {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
+     *   display name: 'DraftedAt'
      */
-    readonly dispatchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DraftId'
-     */
-    readonly draftId: $PropType['string'];
+    readonly draftedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +72,12 @@ export namespace RemedyDraft {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -94,9 +90,27 @@ export namespace RemedyDraft {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MemberApproved'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly memberApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +144,17 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RemedyDraft';
-  primaryKeyApiName: 'draftId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RemedyDraft.ObjectSet;
     props: RemedyDraft.Props;
     linksType: RemedyDraft.Links;
     strictProps: RemedyDraft.StrictProps;
-    requiredProps: 'draftId';
+    requiredProps: 'entityId';
     apiName: 'RemedyDraft';
-    description: 'A drafted remedy document (cooling-off notice, refund demand, or complaint letter) prepared for member review and dispatch.';
-    displayName: '救済書面草案';
+    description: 'Drafted remedy document (cooling-off notice, refund demand, complaint letter) prepared for member review and dispatch.';
+    displayName: '救済書面案 (Remedy Draft)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +162,25 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      draft: $ObjectMetadata.Link<DispatchRecord, false>;
-      sessionDrafts: $ObjectMetadata.Link<ComplaintSession, true>;
+      complaintSession: $ObjectMetadata.Link<ComplaintSession, false>;
+      dispatchRecords: $ObjectMetadata.Link<DispatchRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'draftId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContentSummary'
-       */
-      contentSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +190,9 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
+       *   display name: 'DraftedAt'
        */
-      dispatchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DraftId'
-       */
-      draftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      draftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +208,12 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -218,9 +226,27 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MemberApproved'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      memberApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface RemedyDraft extends $ObjectTypeDefinition {
     };
     rid: 'ri.RemedyDraft';
     status: 'ACTIVE';
-    titleProperty: 'draftId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const RemedyDraft = {
   type: 'object',
   apiName: 'RemedyDraft',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'draftId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RemedyDraft',

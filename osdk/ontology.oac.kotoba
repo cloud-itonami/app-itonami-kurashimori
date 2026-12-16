@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kurashimori")
   (:iri-base "https://itonami.cloud/ns/kurashimori-consumer-protection#")
-
-  (class :kurashimori-consumer-protection/CoolingOffAssessment
-    (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/assessmentId)
-    (:required [:kurashimori-consumer-protection/assessmentId :kurashimori-consumer-protection/contractType :kurashimori-consumer-protection/windowDays :kurashimori-consumer-protection/contractDate :kurashimori-consumer-protection/isWithinWindow :kurashimori-consumer-protection/assessmentDate])
-    (:invariant "windowDays > 0 AND contractDate <= assessmentDate")
-    (:meaning "Enforces that a cooling-off assessment is only valid when the contract date and assessment date are both present and the computed window has"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kurashimori-consumer-protection/ComplaintSession
     (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/sessionId)
-    (:required [:kurashimori-consumer-protection/sessionId :kurashimori-consumer-protection/memberId :kurashimori-consumer-protection/sessionType :kurashimori-consumer-protection/status :kurashimori-consumer-protection/lastUpdatedAt :kurashimori-consumer-protection/assessmentId :kurashimori-consumer-protection/draftId :kurashimori-consumer-protection/referralId])
-    (:invariant "status IN [draft, sent, awaiting-response, resolved, escalated] AND resolved => lastUpdatedAt >= createdAt")
-    (:meaning "Guarantees that a ComplaintSession transitions only through defined states and cannot be reopened after resolution."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/memberDid :kurashimori-consumer-protection/complaintCategory :kurashimori-consumer-protection/openedAt :kurashimori-consumer-protection/status :kurashimori-consumer-protection/consentGranted])
+    (:invariant "A ComplaintSession must have consentGranted=true before any RemedyDraft can be created; a session cannot transition to resolved while an ope")
+    (:meaning "Governs the state machine of a complaint session from opening through resolution or escalation."))
 
-  (class :kurashimori-consumer-protection/MerchantEntity
+  (class :kurashimori-consumer-protection/CoolingOffAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/merchantId)
-    (:required [:kurashimori-consumer-protection/merchantId :kurashimori-consumer-protection/merchantName :kurashimori-consumer-protection/contactPhone :kurashimori-consumer-protection/isRegistered :kurashimori-consumer-protection/registrationDate :kurashimori-consumer-protection/sessionId])
-    (:invariant "isApproved = false => approvedAt IS NULL")
-    (:meaning "Prevents dispatch of a RemedyDraft that has not been approved by the member."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/contractType :kurashimori-consumer-protection/coolingOffDays :kurashimori-consumer-protection/contractDate :kurashimori-consumer-protection/assessmentDate :kurashimori-consumer-protection/withinWindow])
+    (:invariant "withinWindow must be true only if (assessmentDate - contractDate) <= coolingOffDays; once withinWindow is set to false, no coolingOffNotice")
+    (:meaning "Enforces the statutory cooling-off period calculation under 特定商取引法."))
 
   (class :kurashimori-consumer-protection/RemedyDraft
     (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/draftId)
-    (:required [:kurashimori-consumer-protection/draftId :kurashimori-consumer-protection/draftType :kurashimori-consumer-protection/contentSummary :kurashimori-consumer-protection/isApproved :kurashimori-consumer-protection/approvedAt :kurashimori-consumer-protection/dispatchId])
-    (:invariant "referralDate IS NOT NULL => memberConsent = true")
-    (:meaning "Ensures that an EscalationReferral is only created when the member has explicitly consented to external routing."))
-
-  (class :kurashimori-consumer-protection/EscalationReferral
-    (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/referralId)
-    (:required [:kurashimori-consumer-protection/referralId :kurashimori-consumer-protection/referralTarget :kurashimori-consumer-protection/reasonCode :kurashimori-consumer-protection/referralDate :kurashimori-consumer-protection/isAcknowledged])
-    (:invariant "isRegistered = true OR escalationBlocked = true")
-    (:meaning "Validates that a MerchantEntity referenced in a ComplaintSession is registered before allowing escalation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/draftType :kurashimori-consumer-protection/draftedAt :kurashimori-consumer-protection/reviewStatus :kurashimori-consumer-protection/memberApproved])
+    (:invariant "A RemedyDraft must have memberApproved=true and reviewStatus='approved' before a DispatchRecord can be created referencing it.")
+    (:meaning "Ensures member consent before any remedy document is dispatched."))
 
   (class :kurashimori-consumer-protection/DispatchRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kurashimori-consumer-protection/DomainGovernedArtifact])
-    (:primary-key :kurashimori-consumer-protection/dispatchId)
-    (:required [:kurashimori-consumer-protection/dispatchId :kurashimori-consumer-protection/dispatchMethod :kurashimori-consumer-protection/sentAt :kurashimori-consumer-protection/isDelivered :kurashimori-consumer-protection/trackingNumber])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/dispatchMethod :kurashimori-consumer-protection/dispatchedAt :kurashimori-consumer-protection/acknowledged])
+    (:invariant "Once an EscalationReferral is created with followUpRequired=false, the parent ComplaintSession must not receive any further RemedyDraft or D")
+    (:meaning "Guards the terminal state of an escalated complaint matter."))
+
+  (class :kurashimori-consumer-protection/EscalationReferral
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/referralTarget :kurashimori-consumer-protection/referralReason :kurashimori-consumer-protection/referralDate :kurashimori-consumer-protection/followUpRequired])
+    (:invariant "A MerchantEntity must have a non-empty registrationNumber and businessType before any ComplaintSession can be filed against it.")
+    (:meaning "Maintains the canonical registry of merchant entities for complaint attribution."))
+
+  (class :kurashimori-consumer-protection/MerchantEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kurashimori-consumer-protection/entityId)
+    (:required [:kurashimori-consumer-protection/entityId :kurashimori-consumer-protection/merchantName :kurashimori-consumer-protection/registrationNumber :kurashimori-consumer-protection/businessType :kurashimori-consumer-protection/registeredAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a dispatched document or notification sent from the member (or gated proxy) to the merchant or authority."))
+    (:meaning "Registered merchant or business entity against which complaints and cooling-off assessments are filed."))
 
-  (relation :kurashimori-consumer-protection/coolingOffAssessmentForSession
-    (:from :kurashimori-consumer-protection/CoolingOffAssessment)
-    (:to :kurashimori-consumer-protection/ComplaintSession)
-    (:foreign-key :kurashimori-consumer-protection/assessmentId))
+  (relation :kurashimori-consumer-protection/complaintSessionHasAssessment
+    (:from :kurashimori-consumer-protection/ComplaintSession)
+    (:to :kurashimori-consumer-protection/CoolingOffAssessment)
+    (:foreign-key :kurashimori-consumer-protection/entityId))
 
-  (relation :kurashimori-consumer-protection/complaintSessionAgainstMerchant
+  (relation :kurashimori-consumer-protection/complaintSessionHasRemedyDraft
+    (:from :kurashimori-consumer-protection/ComplaintSession)
+    (:to :kurashimori-consumer-protection/RemedyDraft)
+    (:foreign-key :kurashimori-consumer-protection/entityId))
+
+  (relation :kurashimori-consumer-protection/remedyDraftDispatchedAs
+    (:from :kurashimori-consumer-protection/RemedyDraft)
+    (:to :kurashimori-consumer-protection/DispatchRecord)
+    (:foreign-key :kurashimori-consumer-protection/entityId))
+
+  (relation :kurashimori-consumer-protection/complaintSessionEscalatedTo
+    (:from :kurashimori-consumer-protection/ComplaintSession)
+    (:to :kurashimori-consumer-protection/EscalationReferral)
+    (:foreign-key :kurashimori-consumer-protection/entityId))
+
+  (relation :kurashimori-consumer-protection/complaintSessionFiledAgainst
     (:from :kurashimori-consumer-protection/ComplaintSession)
     (:to :kurashimori-consumer-protection/MerchantEntity)
-    (:foreign-key :kurashimori-consumer-protection/sessionId))
+    (:foreign-key :kurashimori-consumer-protection/entityId))
 
-  (relation :kurashimori-consumer-protection/remedyDraftForSession
-    (:from :kurashimori-consumer-protection/RemedyDraft)
-    (:to :kurashimori-consumer-protection/ComplaintSession)
-    (:foreign-key :kurashimori-consumer-protection/draftId))
+  (cross-relation :kurashimori-consumer-protection/kurashimoriConsumerProtectionToRepositoryAnchor
+    (:from :kurashimori-consumer-protection/ComplaintSession)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kurashimori-consumer-protection/repositoryAnchorId))
 
-  (relation :kurashimori-consumer-protection/escalationReferralFromSession
-    (:from :kurashimori-consumer-protection/EscalationReferral)
-    (:to :kurashimori-consumer-protection/ComplaintSession)
-    (:foreign-key :kurashimori-consumer-protection/referralId))
-
-  (relation :kurashimori-consumer-protection/dispatchRecordForDraft
-    (:from :kurashimori-consumer-protection/DispatchRecord)
-    (:to :kurashimori-consumer-protection/RemedyDraft)
-    (:foreign-key :kurashimori-consumer-protection/dispatchId))
-
-  (action :kurashimori-consumer-protection/assess-cooling-off-window
-    (:target :kurashimori-consumer-protection/CoolingOffAssessment)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Evaluate whether a member's contract falls within the statutory cooling-off window under the 特定商取引法 and record the determination."))
+  (cross-relation :kurashimori-consumer-protection/kurashimoriConsumerProtectionToCanonicalParent
+    (:from :kurashimori-consumer-protection/ComplaintSession)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kurashimori-consumer-protection/canonicalTargetId))
 
   (action :kurashimori-consumer-protection/open-complaint-session
     (:target :kurashimori-consumer-protection/ComplaintSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a new member complaint or refund-demand session, binding it to the member and merchant context."))
+    (:meaning "Opens a new complaint session for a member, recording consent, complaint category, and initial merchant association."))
+
+  (action :kurashimori-consumer-protection/assess-cooling-off-window
+    (:target :kurashimori-consumer-protection/CoolingOffAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a contract falls within the statutory cooling-off window under 特定商取引法 and records the determination."))
 
   (action :kurashimori-consumer-protection/draft-remedy-document
     (:target :kurashimori-consumer-protection/RemedyDraft)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a remedy draft (cooling-off notice, refund demand, or complaint letter) for member review."))
-
-  (action :kurashimori-consumer-protection/escalate-to-authority
-    (:target :kurashimori-consumer-protection/EscalationReferral)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Route a stalled self-help matter to the 消費生活センター, 消費者ホットライン 188, or a designated ADR organization."))
+    (:meaning "Generates a remedy document draft (cooling-off notice, refund demand, or complaint letter) for member review."))
 
   (action :kurashimori-consumer-protection/dispatch-remedy-document
     (:target :kurashimori-consumer-protection/DispatchRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record the dispatch of an approved remedy document to the merchant or receiving authority."))
+    (:meaning "Dispatches an approved remedy document to the merchant or authority, creating a dispatch record with delivery tracking."))
+
+  (action :kurashimori-consumer-protection/escalate-to-authority
+    (:target :kurashimori-consumer-protection/EscalationReferral)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a complaint matter to an external consumer-protection authority when self-help channels are exhausted."))
 
 )
