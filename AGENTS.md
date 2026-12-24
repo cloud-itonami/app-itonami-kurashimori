@@ -50,13 +50,16 @@ exception. Driven by a coded `remedyTarget` registry (remedy kind / 根拠法令
 - **Do not** enable 代行 by default — self-send is the default; 代行 is the gated
   R3 exception (G15).
 
-## Boundary with chigiri / himotoki / wakai / warifu
+## Boundary with chigiri / himotoki / kyosai / warifu
 
 chigiri = legal characterization + 作成代理 + representation + ADR (UPL);
 kurashimori pulls templates + escalates, renders no advice. himotoki files
 開示請求 (data out); kurashimori files 苦情/通知 (consumer remedy) — sibling.
-wakai (mutual aid, NOT insurance) absorbs irrecoverable loss; kurashimori
-routes. warifu handles the card-side chargeback; kurashimori the consumer-side
+kyosai (mutual aid, NOT insurance; formerly wakai) absorbs irrecoverable loss;
+kurashimori routes. Its rules are network-awai-apex
+`docs/adr/0032-global-mutual-protection-kyosai.md`, its repo is
+`cloud-itonami/app-itonami-kyosai`. `app-itonami-marine-insurance` stays a
+descriptor with a gate; nothing is routed to it. warifu handles the card-side chargeback; kurashimori the consumer-side
 demand.
 
 ## Inference
